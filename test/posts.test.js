@@ -85,3 +85,10 @@ test('recoverInterrupted only touches uploads whose process is gone', () => {
   assert.match(post.youtube.error, /check your channel/);
   assert.strictEqual(post.tiktok.status, 'uploading');
 });
+
+test('recoverInterrupted treats a claim older than 2 hours as interrupted even if the pid looks alive', () => {
+  const post = P.validatePost(base, ctx()).post;
+  Object.assign(post.youtube, { status: 'uploading', pid: 1, startedAt: new Date(Date.now() - 3 * 3600000).toISOString() });
+  P.recoverInterrupted(post, () => true);
+  assert.strictEqual(post.youtube.status, 'failed');
+});
