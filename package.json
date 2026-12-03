@@ -1,0 +1,9 @@
+{
+  "name": "cyt",
+  "version": "1.0.0",
+  "description": "Post clips to YouTube and TikTok from Claude Code",
+  "private": true,
+  "bin": { "cyt": "cyt.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
